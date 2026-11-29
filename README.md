@@ -149,6 +149,12 @@ platform, where it colours the editor people solve puzzles in.
 This code is released under an
 [MIT license](https://codeberg.org/reeven/codemirror-lang-lisp/src/branch/master/LICENSE).
 
+## Install
+
+```
+npm install @exercism/codemirror-lang-lisp
+```
+
 ## Usage
 
 ```javascript
@@ -222,8 +228,7 @@ the parse leaves no error node anywhere.
 fragments, transcripts of a REPL session, or shell command lines filed as
 source. No parser reads them.
 
-`npm run corpus -- path/to/files` runs that measurement over your own
-directory. No corpus ships here. Rosetta Code is under the GNU Free
+No corpus ships here. Rosetta Code is under the GNU Free
 Documentation License 1.2 and cannot be redistributed under this one.
 
 ## Known limits
@@ -252,6 +257,14 @@ symbol of every list as a constructor, so in a binary pattern such as
 
 The `loop` macro's clauses are ordinary symbols to the grammar. Completion
 finds the variables bound by `for`, `as` and `with` from the text.
+
+## Building and testing
+
+```
+npm install   # installs the dependencies and builds the package into dist/
+npm run build # generates the parser and builds the package again
+npm test      # builds, then runs the tests
+```
 
 ## API Reference
 
