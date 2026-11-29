@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0
+
+This is Exercism's first release of the package, published as
+`@exercism/codemirror-lang-lisp`. It adds completion for Common Lisp, Emacs Lisp
+and LFE, grammar nodes for the names bound by definitions and binding forms, and
+an `lfe` dialect of the grammar.
+
 ## 0.3.1 (2026-08-06)
 
 The repository link, which npm renders as a link and a browser cannot follow
