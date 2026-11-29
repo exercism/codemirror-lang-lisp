@@ -1,6 +1,6 @@
 {
   "name": "@exercism/codemirror-lang-lisp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Lisp language support for the CodeMirror code editor, with completion for Common Lisp, Emacs Lisp and LFE, as used on Exercism",
   "keywords": [
     "editor",
@@ -48,7 +48,7 @@
   "homepage": "https://github.com/exercism/codemirror-lang-lisp",
   "repository": {
     "type": "git",
-    "url": "https://github.com/exercism/codemirror-lang-lisp"
+    "url": "git+https://github.com/exercism/codemirror-lang-lisp.git"
   },
   "bugs": {
     "url": "https://github.com/exercism/codemirror-lang-lisp/issues"
