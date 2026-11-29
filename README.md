@@ -1,54 +1,44 @@
 # @exercism/codemirror-lang-lisp [![NPM version](https://img.shields.io/npm/v/@exercism/codemirror-lang-lisp.svg)](https://www.npmjs.org/package/@exercism/codemirror-lang-lisp)
 
-## This fork
+[ [**CHANGELOG**](CHANGELOG.md) ]
 
-This is Exercism's fork of
-[`@codincod/codemirror-lang-lisp`](https://codeberg.org/reeven/codemirror-lang-lisp)
-by CodinCod, released under the MIT license. Exercism uses it in the Common
-Lisp, Emacs Lisp and Lisp Flavoured Erlang (LFE) editors on
-[exercism.org](https://exercism.org). Our
-changes are on the `main` branch and are published as
-`@exercism/codemirror-lang-lisp`.
+This package implements Lisp language support for the
+[CodeMirror](https://codemirror.net/) code editor, using a
+[Lezer](https://lezer.codemirror.net/) grammar written for this package.
 
-The grammar serves every Lisp dialect. The fork adds these nodes to it:
+One parser serves the family: Common Lisp, Scheme, Racket, Emacs Lisp, and the
+smaller dialects that share their reader. They differ in what the reader does
+before the lists are built, and agree about everything after.
 
-- `LocalName` for a name bound by a parameter list or a binding form, such as
-  `a` in `(defun f (a) ...)` and `x` in `(let ((x 1)) ...)`.
-- `IterationBinder` and `IterationBindings` for `dolist`, `dotimes`,
-  `with-open-file` and the other forms where the list binds one name and then
-  holds values. In `(dolist (x items) ...)` only `x` is bound.
-- `FunctionBinder`, `FunctionBindings` and `FunctionBinding` for `flet`,
-  `labels` and `macrolet`.
-- `Definer` for `defvar`, `defparameter`, `defconstant`, `defstruct`,
-  `defclass`, `deftype` and `define-condition`, with the name being defined as a
-  `Definition`.
-- `LambdaKeyword` for `&optional`, `&key`, `&rest` and the other markers in a
-  parameter list.
+CodeMirror ships Common Lisp and Scheme as CodeMirror 5 stream modes. A stream
+mode colours tokens and stops there. Without a tree there is no structural
+folding, no indentation that knows what a form is, and no node-aware selection.
 
-Each of these nodes also covers the Emacs Lisp forms of the same shape, such as
-`cl-defun`, `defsubst`, `when-let*`, `seq-let`, `cl-dolist`, `cl-labels`,
-`defconst` and `defcustom`. The grammar reads Emacs Lisp characters (`?a`,
-`?\s`, `?\(`, `?\C-a`). Numbers and booleans come from the external
-tokenizer, which reads the whole symbol first, so `1+`, `1-` and `#topic` are
-symbols.
+Exercism uses this package in the Common Lisp, Emacs Lisp and Lisp Flavoured Erlang
+(LFE) editors on [exercism.org](https://exercism.org).
 
-The grammar has an `lfe` dialect for Lisp Flavoured Erlang. When it is on,
-`defun`, `defmacro` and `match-lambda` can be written as clauses, as in
-`(defun f ((0) 1) ((n) (* n (f (- n 1)))))`. Each clause is a `Clause` node,
-with its patterns in `Patterns` and the constructors in them, such as `(cons
-h t)`, in `PatternList`. The names in a pattern are `LocalName`s. `flet`,
-`flet*` and `fletrec` define local functions the same way. `defmodule` and
-`defrecord` are definers, and `receive`, `after`, `try`, `lc`, `bc` and `fun`
-are special forms. In the `lfe` dialect, special forms from the other dialects that LFE
-lacks, such as `loop` and `for`, are ordinary names. The external specializer
-`lfeWords` in `src/tokens.ts` reads these words when the dialect is on, so the
-other dialects are unaffected. In every dialect `#b(` and `#m(`
-open a vector, which is how LFE writes binaries and maps.
+This code is released under an [MIT license](LICENSE).
 
-`defgeneric` and `defmethod` are binders, and a method qualifier such as
-`:before` may sit between the name and the parameter list. A form's body
-indents from its own open bracket, so a form that starts partway along a line
-indents correctly.
+## Install
+
+```
+npm install @exercism/codemirror-lang-lisp
+```
+
+## Usage
+
+```javascript
+import {EditorView, basicSetup} from "codemirror"
+import {commonLisp} from "@exercism/codemirror-lang-lisp"
+
+const view = new EditorView({
+  parent: document.body,
+  doc: `(defun greet (name)\n  (format t "hello, ~a~%" name))`,
+  extensions: [basicSetup, commonLisp()]
+})
+```
+
+## Completion
 
 The package has one entry point for each dialect, on top of the shared one:
 
@@ -129,45 +119,6 @@ language to `dialectSupport`. Then export the entry point from
 `src/index.ts`, and check that every other dialect still parses the example
 solutions of its Exercism track.
 
-[ [**CHANGELOG**](https://codeberg.org/reeven/codemirror-lang-lisp/src/branch/master/CHANGELOG.md) ]
-
-This package implements Lisp language support for the
-[CodeMirror](https://codemirror.net/) code editor, using a
-[Lezer](https://lezer.codemirror.net/) grammar written for this package.
-
-One parser serves the family: Common Lisp, Scheme, Racket, Emacs Lisp, and the
-smaller dialects that share their reader. They differ in what the reader does
-before the lists are built, and agree about everything after.
-
-CodeMirror ships Common Lisp and Scheme as CodeMirror 5 stream modes. A stream
-mode colours tokens and stops there. Without a tree there is no structural
-folding, no indentation that knows what a form is, and no node-aware selection.
-
-Written in part for [CodinCod](https://codincod.com/), a competitive coding
-platform, where it colours the editor people solve puzzles in.
-
-This code is released under an
-[MIT license](https://codeberg.org/reeven/codemirror-lang-lisp/src/branch/master/LICENSE).
-
-## Install
-
-```
-npm install @exercism/codemirror-lang-lisp
-```
-
-## Usage
-
-```javascript
-import {EditorView, basicSetup} from "codemirror"
-import {commonLisp} from "@exercism/codemirror-lang-lisp"
-
-const view = new EditorView({
-  parent: document.body,
-  doc: `(defun greet (name)\n  (format t "hello, ~a~%" name))`,
-  extensions: [basicSetup, commonLisp()]
-})
-```
-
 ## Coverage
 
 Which reader constructs the grammar carries was decided by counting them across
@@ -204,10 +155,51 @@ names it is passed has most of the file to say it with.
 
 Binding forms are known by name, because a parameter list is a list of names
 and not a call. `(defun f (a b) ...)` gives `f` a `Definition` node and leaves
-`a` and `b` as ordinary symbols, where a grammar that only knew about heads
+`a` and `b` as `LocalName`s, where a grammar that only knew about heads
 would read `a` as a function. Nineteen forms are recognised (`lambda`, `let`
 and its relatives, `do`, `dolist`, `destructuring-bind` and so on), which is
 the set whose shape is always "an optional name, then a list of names".
+
+The grammar serves every Lisp dialect, and has these nodes for the binding
+forms:
+
+- `LocalName` for a name bound by a parameter list or a binding form, such as
+  `a` in `(defun f (a) ...)` and `x` in `(let ((x 1)) ...)`.
+- `IterationBinder` and `IterationBindings` for `dolist`, `dotimes`,
+  `with-open-file` and the other forms where the list binds one name and then
+  holds values. In `(dolist (x items) ...)` only `x` is bound.
+- `FunctionBinder`, `FunctionBindings` and `FunctionBinding` for `flet`,
+  `labels` and `macrolet`.
+- `Definer` for `defvar`, `defparameter`, `defconstant`, `defstruct`,
+  `defclass`, `deftype` and `define-condition`, with the name being defined as a
+  `Definition`.
+- `LambdaKeyword` for `&optional`, `&key`, `&rest` and the other markers in a
+  parameter list.
+
+Each of these nodes also covers the Emacs Lisp forms of the same shape, such as
+`cl-defun`, `defsubst`, `when-let*`, `seq-let`, `cl-dolist`, `cl-labels`,
+`defconst` and `defcustom`. The grammar reads Emacs Lisp characters (`?a`,
+`?\s`, `?\(`, `?\C-a`). Numbers and booleans come from the external
+tokenizer, which reads the whole symbol first, so `1+`, `1-` and `#topic` are
+symbols.
+
+The grammar has an `lfe` dialect for Lisp Flavoured Erlang. When it is on,
+`defun`, `defmacro` and `match-lambda` can be written as clauses, as in
+`(defun f ((0) 1) ((n) (* n (f (- n 1)))))`. Each clause is a `Clause` node,
+with its patterns in `Patterns` and the constructors in them, such as `(cons
+h t)`, in `PatternList`. The names in a pattern are `LocalName`s. `flet`,
+`flet*` and `fletrec` define local functions the same way. `defmodule` and
+`defrecord` are definers, and `receive`, `after`, `try`, `lc`, `bc` and `fun`
+are special forms. In the `lfe` dialect, special forms from the other dialects that LFE
+lacks, such as `loop` and `for`, are ordinary names. The external specializer
+`lfeWords` in `src/tokens.ts` reads these words when the dialect is on, so the
+other dialects are unaffected. In every dialect `#b(` and `#m(`
+open a vector, which is how LFE writes binaries and maps.
+
+`defgeneric` and `defmethod` are binders, and a method qualifier such as
+`:before` may sit between the name and the parameter list. A form's body
+indents from its own open bracket, so a form that starts partway along a line
+indents correctly.
 
 ## Accuracy
 
@@ -323,3 +315,8 @@ and snippets, `lfeModuleFunctions` for the functions after `module:`, and
 **`parser`**`: LRParser`
 
 The raw Lezer parser, for tooling that wants the tree without an editor.
+
+## Contributing
+
+Please read about how to [contribute to Exercism](https://exercism.org/docs/building).
+Be sure to read the Exercism [Code of Conduct](https://exercism.org/docs/using/legal/code-of-conduct).
