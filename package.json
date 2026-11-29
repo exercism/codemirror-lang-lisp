@@ -1,6 +1,6 @@
 {
   "name": "@exercism/codemirror-lang-lisp",
-  "version": "0.4.0",
+  "version": "1.0.0",
   "description": "Lisp language support for the CodeMirror code editor, with completion for Common Lisp, Emacs Lisp and LFE, as used on Exercism",
   "keywords": [
     "editor",
@@ -24,16 +24,13 @@
   "sideEffects": false,
   "files": [
     "dist",
-    "src"
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "rm -rf dist && lezer-generator src/lisp.grammar -o src/parser.js && cm-buildhelper src/index.ts",
     "build-debug": "lezer-generator src/lisp.grammar --names -o src/parser.js && cm-buildhelper src/index.ts",
     "prepare": "npm run build",
-    "test": "npm run build && node --test \"test/*.test.ts\"",
-    "measure": "npm run build && node ../lezer-survey/src/cli.ts measure --group parent",
-    "fuzz": "npm run build && node ../lezer-survey/src/cli.ts fuzz",
-    "gaps": "npm run build && node ../lezer-survey/src/cli.ts gaps --group parent"
+    "test": "npm run build && node --test \"test/*.test.ts\""
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.0.0",
@@ -52,6 +49,9 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/exercism/codemirror-lang-lisp"
+  },
+  "bugs": {
+    "url": "https://github.com/exercism/codemirror-lang-lisp/issues"
   },
   "publishConfig": {
     "access": "public"
